@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>PixiJS Falling Shapes</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="game-panel" aria-label="Pixi falling shapes application">
+        <header class="hud" aria-label="Game statistics">
+          <label class="hud-field">
+            <span class="hud-label">Shapes on screen</span>
+            <input
+              id="shape-count"
+              class="hud-input"
+              type="text"
+              value="0"
+              readonly
+            />
+          </label>
+
+          <label class="hud-field">
+            <span class="hud-label">Occupied area</span>
+            <input
+              id="total-area"
+              class="hud-input"
+              type="text"
+              value="0 px^2"
+              readonly
+            />
+          </label>
+        </header>
+
+        <div class="canvas-shell">
+          <div
+            id="game-canvas-root"
+            class="canvas-host"
+            aria-label="Interactive game area"
+          ></div>
+        </div>
+
+        <footer class="control-bar" aria-label="Game controls">
+          <div class="control-group">
+            <span class="control-label">Shapes per second</span>
+            <div class="control-row">
+              <button
+                id="spawn-rate-decrease"
+                class="control-button"
+                type="button"
+                aria-label="Decrease shapes per second"
+              >
+                -
+              </button>
+
+              <input
+                id="spawn-rate-value"
+                class="control-input"
+                type="text"
+                value="2"
+                readonly
+              />
+
+              <button
+                id="spawn-rate-increase"
+                class="control-button"
+                type="button"
+                aria-label="Increase shapes per second"
+              >
+                +
+              </button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <span class="control-label">Gravity value</span>
+            <div class="control-row">
+              <button
+                id="gravity-decrease"
+                class="control-button"
+                type="button"
+                aria-label="Decrease gravity value"
+              >
+                -
+              </button>
+
+              <input
+                id="gravity-value"
+                class="control-input"
+                type="text"
+                value="700"
+                readonly
+              />
+
+              <button
+                id="gravity-increase"
+                class="control-button"
+                type="button"
+                aria-label="Increase gravity value"
+              >
+                +
+              </button>
+            </div>
+          </div>
+        </footer>
+      </section>
+
+      <p class="interaction-note">
+        Click empty space to spawn a shape, and click a shape to recolor every
+        shape of the same type.
+      </p>
+
+      <p id="app-error" class="app-error" hidden></p>
+    </main>
+
+    <script type="module" src="./index.ts"></script>
+  </body>
+</html>
