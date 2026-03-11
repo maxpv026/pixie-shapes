@@ -107,12 +107,27 @@
             </div>
           </div>
         </footer>
-      </section>
 
-      <p class="interaction-note">
-        Click empty space to spawn a shape, and click a shape to recolor every
-        shape of the same type.
-      </p>
+        <section class="instruction-panel" aria-label="Interaction guide">
+          <p id="interaction-title" class="instruction-title">How To Play</p>
+
+          <div class="instruction-grid">
+            <article class="instruction-item">
+              <span class="instruction-chip">Spawn</span>
+              <p id="interaction-spawn" class="interaction-note">
+                Click or tap empty space to spawn a new shape.
+              </p>
+            </article>
+
+            <article class="instruction-item">
+              <span class="instruction-chip">Recolor</span>
+              <p id="interaction-recolor" class="interaction-note">
+                Click or tap a shape to recolor every shape of the same type.
+              </p>
+            </article>
+          </div>
+        </section>
+      </section>
 
       <p id="app-error" class="app-error" hidden></p>
     </main>

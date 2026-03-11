@@ -23,8 +23,10 @@ export abstract class BaseShape extends Graphics {
 
   private color: number;
   private area = 0;
-  private halfWidth = 0;
-  private halfHeight = 0;
+  private leftExtent = 0;
+  private rightExtent = 0;
+  private topExtent = 0;
+  private bottomExtent = 0;
 
   protected constructor(shapeType: ShapeType, options: BaseShapeOptions) {
     super();
@@ -37,12 +39,20 @@ export abstract class BaseShape extends Graphics {
     return this.area;
   }
 
-  public getHalfWidth(): number {
-    return this.halfWidth;
+  public getLeftExtent(): number {
+    return this.leftExtent;
   }
 
-  public getHalfHeight(): number {
-    return this.halfHeight;
+  public getRightExtent(): number {
+    return this.rightExtent;
+  }
+
+  public getTopExtent(): number {
+    return this.topExtent;
+  }
+
+  public getBottomExtent(): number {
+    return this.bottomExtent;
   }
 
   public setColor(color: number): void {
@@ -57,11 +67,13 @@ export abstract class BaseShape extends Graphics {
   protected commitMetrics(area: number): void {
     this.area = area;
 
-    // Cache the local bounds after each redraw so the controller can do fast
-    // boundary checks without recomputing geometry every frame.
+    // Cache explicit edge extents because some polygons are not vertically
+    // centered around their local origin.
     const bounds = this.getLocalBounds();
-    this.halfWidth = bounds.width / 2;
-    this.halfHeight = bounds.height / 2;
+    this.leftExtent = Math.max(0, -bounds.x);
+    this.rightExtent = Math.max(0, bounds.x + bounds.width);
+    this.topExtent = Math.max(0, -bounds.y);
+    this.bottomExtent = Math.max(0, bounds.y + bounds.height);
   }
 
   protected drawCircleShape(radius: number): void {

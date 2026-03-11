@@ -15,7 +15,10 @@ export class ShapeSpawner {
     private readonly onSpawn: SpawnCallback,
   ) {}
 
-  public updateAutoSpawn(shapesPerSecond: number, deltaSeconds: number): void {
+  public updateAutoSpawn(
+    shapesPerSecond: number,
+    deltaSeconds: number,
+  ): void {
     if (shapesPerSecond <= 0) {
       this.spawnAccumulator = 0;
       return;
@@ -32,21 +35,37 @@ export class ShapeSpawner {
   public spawnAt(x: number, y: number): void {
     const config = RandomShapeGenerator.createRandomConfig();
     const shape = ShapeFactory.createShape(config);
-    this.onSpawn(shape, x, y);
+    this.onSpawn(
+      shape,
+      this.clamp(
+        x,
+        shape.getLeftExtent(),
+        this.canvasView.getWidth() - shape.getRightExtent(),
+      ),
+      this.clamp(
+        y,
+        shape.getTopExtent(),
+        this.canvasView.getHeight() - shape.getBottomExtent(),
+      ),
+    );
   }
 
   private spawnShapeFromTop(): void {
     const config = RandomShapeGenerator.createRandomConfig();
     const shape = ShapeFactory.createShape(config);
 
-    const halfWidth = shape.getHalfWidth();
+    const leftExtent = shape.getLeftExtent();
+    const rightExtent = shape.getRightExtent();
     const x = randomBetween(
-      halfWidth,
-      this.canvasView.getWidth() - halfWidth,
+      leftExtent,
+      this.canvasView.getWidth() - rightExtent,
     );
-    const y = -shape.getHalfHeight() - SPAWN_TOP_OFFSET_PX;
+    const y = shape.getTopExtent() + SPAWN_TOP_OFFSET_PX;
 
     this.onSpawn(shape, x, y);
   }
-}
 
+  private clamp(value: number, min: number, max: number): number {
+    return Math.min(max, Math.max(min, value));
+  }
+}

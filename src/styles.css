@@ -1,18 +1,23 @@
 :root {
   color-scheme: dark;
   font-family:
-    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
-    "Segoe UI", sans-serif;
+    "Sora", "Avenir Next", "Segoe UI", "Trebuchet MS", sans-serif;
   background-color: #020617;
   color: #e2e8f0;
-  --app-max-width: 78rem;
-  --layout-padding: clamp(0.75rem, 2vw, 1.5rem);
-  --panel-gap: clamp(0.75rem, 2vw, 1rem);
-  --control-height: 2.75rem;
-  --surface-bg: rgba(15, 23, 42, 0.82);
-  --surface-border: rgba(148, 163, 184, 0.2);
-  --input-bg: rgba(15, 23, 42, 0.95);
-  --focus-ring: rgba(56, 189, 248, 0.55);
+  --app-max-width: 82rem;
+  --layout-padding: clamp(0.8rem, 2vw, 1.6rem);
+  --panel-gap: clamp(0.85rem, 1.8vw, 1.15rem);
+  --control-height: 3rem;
+  --surface-bg:
+    linear-gradient(180deg, rgba(9, 17, 40, 0.92), rgba(5, 10, 28, 0.86));
+  --surface-border: rgba(110, 149, 214, 0.24);
+  --surface-border-strong: rgba(125, 211, 252, 0.28);
+  --input-bg: rgba(6, 14, 35, 0.96);
+  --focus-ring: rgba(56, 189, 248, 0.42);
+  --shadow-lg: 0 24px 70px rgba(2, 8, 23, 0.46);
+  --shadow-md: 0 16px 40px rgba(2, 8, 23, 0.32);
+  --text-muted: #bfd0e7;
+  --text-soft: #90a8c8;
 }
 
 *,
@@ -30,8 +35,26 @@ body {
   min-block-size: 100vh;
   min-block-size: 100dvh;
   background:
-    radial-gradient(circle at top, #1e293b 0%, #020617 55%, #01030a 100%);
-  overflow: hidden;
+    radial-gradient(circle at 14% 18%, rgba(56, 189, 248, 0.17), transparent 24%),
+    radial-gradient(circle at 84% 12%, rgba(59, 130, 246, 0.18), transparent 22%),
+    radial-gradient(circle at 50% 100%, rgba(14, 165, 233, 0.08), transparent 30%),
+    linear-gradient(180deg, #040b1f 0%, #020617 58%, #01030a 100%);
+  color: #e2e8f0;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(circle at center, #000, transparent 78%);
+  opacity: 0.32;
 }
 
 button,
@@ -40,12 +63,13 @@ input {
 }
 
 .app-shell {
+  position: relative;
   inline-size: min(100%, var(--app-max-width));
   min-block-size: 100vh;
   min-block-size: 100dvh;
   margin-inline: auto;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  align-content: start;
   gap: var(--panel-gap);
   padding:
     max(var(--layout-padding), env(safe-area-inset-top))
@@ -55,11 +79,10 @@ input {
 }
 
 .game-panel {
-  flex: 1;
   min-block-size: 0;
   display: grid;
-  grid-template-rows: auto minmax(0, 1fr) auto;
   gap: var(--panel-gap);
+  align-content: start;
 }
 
 .hud,
@@ -69,33 +92,55 @@ input {
   gap: var(--panel-gap);
 }
 
+.canvas-shell,
+.hud-field,
+.control-group,
+.instruction-panel {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--surface-border);
+  border-radius: 1.35rem;
+  background: var(--surface-bg);
+  box-shadow:
+    var(--shadow-lg),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(18px);
+}
+
+.canvas-shell::before,
+.hud-field::before,
+.control-group::before,
+.instruction-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(130deg, rgba(125, 211, 252, 0.12), transparent 30%),
+    radial-gradient(circle at top right, rgba(59, 130, 246, 0.16), transparent 32%);
+  pointer-events: none;
+}
+
 .canvas-shell {
   display: flex;
-  min-block-size: 0;
+  min-block-size: clamp(18rem, 46vh, 34rem);
   min-inline-size: 0;
   inline-size: 100%;
-  padding: clamp(0.25rem, 1vw, 0.5rem);
-  border: 1px solid var(--surface-border);
-  border-radius: clamp(1rem, 2vw, 1.5rem);
-  background: rgba(15, 23, 42, 0.65);
-  box-shadow:
-    0 20px 60px rgba(15, 23, 42, 0.45),
-    0 0 0 1px rgba(148, 163, 184, 0.08);
-  backdrop-filter: blur(14px);
+  padding: clamp(0.35rem, 1vw, 0.6rem);
 }
 
 .canvas-host {
+  position: relative;
   flex: 1;
   inline-size: 100%;
   block-size: 100%;
   min-block-size: 0;
-  border-radius: clamp(0.875rem, 1.8vw, 1.25rem);
+  border-radius: 1.05rem;
   overflow: hidden;
   background:
-    linear-gradient(180deg, rgba(15, 23, 42, 0.96), rgba(15, 23, 42, 0.92));
+    linear-gradient(180deg, rgba(7, 17, 42, 0.98), rgba(6, 15, 37, 0.94));
   box-shadow:
     inset 0 0 0 1px rgba(148, 163, 184, 0.12),
-    inset 0 0 60px rgba(15, 23, 42, 0.2);
+    inset 0 0 80px rgba(2, 8, 23, 0.28);
   touch-action: manipulation;
 }
 
@@ -110,108 +155,238 @@ input {
   display: flex;
   flex-direction: column;
   min-inline-size: 0;
-  gap: 0.5rem;
-  padding: clamp(0.75rem, 2vw, 1rem);
-  border: 1px solid var(--surface-border);
-  border-radius: 1rem;
-  background: var(--surface-bg);
-  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.22);
-  backdrop-filter: blur(14px);
+  gap: 0.6rem;
+  padding: clamp(0.9rem, 2vw, 1.15rem);
+}
+
+.hud-label,
+.control-label,
+.instruction-title {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  font-family:
+    "Space Grotesk", "Avenir Next", "Segoe UI", "Trebuchet MS", sans-serif;
+  font-size: clamp(0.8rem, 1vw + 0.46rem, 1rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
 }
 
 .hud-label,
 .control-label {
-  font-size: clamp(0.78rem, 1vw + 0.45rem, 0.95rem);
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  color: #cbd5e1;
+  color: #d5e3f5;
 }
 
 .hud-input,
 .control-input {
+  position: relative;
+  z-index: 1;
   inline-size: 100%;
   min-block-size: var(--control-height);
-  border: 1px solid var(--surface-border);
-  border-radius: 0.75rem;
+  border: 1px solid rgba(125, 211, 252, 0.14);
+  border-radius: 0.92rem;
   background: var(--input-bg);
   color: #f8fafc;
   text-align: center;
-  padding: 0.75rem 0.875rem;
-  font-size: clamp(0.98rem, 1vw + 0.6rem, 1.12rem);
+  padding: 0.8rem 0.9rem;
+  font-size: clamp(1rem, 0.95vw + 0.62rem, 1.2rem);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.03),
+    inset 0 0 30px rgba(2, 8, 23, 0.22);
 }
 
 .control-row {
+  position: relative;
+  z-index: 1;
   display: grid;
-  grid-template-columns: var(--control-height) minmax(0, 1fr) var(--control-height);
-  gap: clamp(0.5rem, 1.2vw, 0.75rem);
+  grid-template-columns:
+    var(--control-height)
+    minmax(0, 1fr)
+    var(--control-height);
+  gap: clamp(0.5rem, 1.2vw, 0.8rem);
   align-items: center;
 }
 
 .control-button {
-  min-inline-size: 44px;
-  min-block-size: 44px;
+  min-inline-size: 48px;
+  min-block-size: 48px;
   border: none;
-  border-radius: 0.85rem;
-  background: linear-gradient(180deg, #38bdf8 0%, #2563eb 100%);
+  border-radius: 1rem;
+  background:
+    linear-gradient(180deg, #5fd6ff 0%, #3678ff 70%, #2759d5 100%);
   color: #eff6ff;
-  font-size: clamp(1.1rem, 1vw + 0.8rem, 1.35rem);
+  font-size: clamp(1.1rem, 1vw + 0.82rem, 1.4rem);
   font-weight: 700;
   cursor: pointer;
   touch-action: manipulation;
+  box-shadow:
+    0 12px 24px rgba(37, 99, 235, 0.26),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
   transition:
     transform 120ms ease,
     filter 120ms ease,
     box-shadow 120ms ease;
 }
 
-.control-button:hover {
-  filter: brightness(1.08);
-}
-
 .control-button:focus-visible,
 .hud-input:focus-visible,
 .control-input:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 3px var(--focus-ring);
+  box-shadow:
+    0 0 0 3px var(--focus-ring),
+    0 0 0 1px rgba(125, 211, 252, 0.32);
 }
 
 .control-button:active {
   transform: translateY(1px) scale(0.98);
 }
 
+.instruction-panel {
+  inline-size: 100%;
+  display: grid;
+  gap: 0.45rem;
+  padding: clamp(0.6rem, 1vw, 0.8rem);
+  text-align: center;
+}
+
+.instruction-title {
+  color: #8be0ff;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.7rem;
+}
+
+.instruction-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.instruction-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid rgba(125, 211, 252, 0.16);
+  border-radius: 1rem;
+  background:
+    linear-gradient(180deg, rgba(8, 18, 42, 0.76), rgba(5, 12, 30, 0.92));
+  box-shadow: var(--shadow-md);
+}
+
+.instruction-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 6.1rem;
+  padding: 0.28rem 0.72rem;
+  border: 1px solid rgba(125, 211, 252, 0.22);
+  border-radius: 999px;
+  background:
+    linear-gradient(180deg, rgba(56, 189, 248, 0.24), rgba(37, 99, 235, 0.18));
+  color: #e0f2fe;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
 .interaction-note,
 .app-error {
+  position: relative;
+  z-index: 1;
   margin: 0;
   text-align: center;
-  inline-size: min(100%, 56rem);
-  font-size: clamp(0.9rem, 0.8vw + 0.7rem, 1rem);
-  color: #cbd5e1;
+}
+
+.interaction-note {
+  max-inline-size: 30ch;
+  font-size: clamp(0.82rem, 0.42vw + 0.7rem, 0.92rem);
+  line-height: 1.32;
+  color: var(--text-muted);
 }
 
 .app-error {
+  inline-size: min(100%, 54rem);
+  justify-self: center;
+  font-size: clamp(0.92rem, 0.8vw + 0.72rem, 1rem);
   color: #fca5a5;
 }
 
-@media (max-width: 720px) {
-  .hud,
-  .control-bar {
-    grid-template-columns: 1fr;
-  }
-
-  .hud-field,
-  .control-group {
-    padding: 0.85rem;
+@media (hover: hover) and (pointer: fine) {
+  .control-button:hover {
+    filter: brightness(1.06);
+    box-shadow:
+      0 16px 28px rgba(37, 99, 235, 0.34),
+      inset 0 1px 0 rgba(255, 255, 255, 0.34);
   }
 }
 
-@media (max-height: 700px) {
+@media (max-width: 720px) {
   .app-shell {
-    gap: 0.75rem;
+    min-block-size: auto;
+  }
+
+  .hud,
+  .control-bar,
+  .instruction-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .canvas-shell {
+    block-size: 307px;
+    min-block-size: 307px;
   }
 
   .hud-field,
-  .control-group {
-    gap: 0.35rem;
-    padding: 0.7rem 0.8rem;
+  .control-group,
+  .instruction-panel {
+    padding: 0.9rem;
+    border-radius: 1.1rem;
+  }
+
+  .instruction-item {
+    gap: 0.55rem;
+    padding: 0.6rem 0.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --layout-padding: 0.75rem;
+    --panel-gap: 0.75rem;
+    --control-height: 2.85rem;
+  }
+
+  .control-row {
+    gap: 0.55rem;
+  }
+
+  .instruction-chip {
+    min-inline-size: 0;
+    inline-size: fit-content;
+  }
+
+  .interaction-note {
+    max-inline-size: none;
+  }
+
+  .instruction-panel {
+    gap: 0.4rem;
+    padding: 0.7rem;
+  }
+
+  .instruction-item {
+    gap: 0.45rem;
+    padding: 0.55rem 0.65rem;
+  }
+}
+
+@media (max-height: 760px) and (min-width: 721px) {
+  .canvas-shell {
+    min-block-size: clamp(16rem, 42vh, 28rem);
   }
 }

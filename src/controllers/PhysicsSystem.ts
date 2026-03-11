@@ -20,7 +20,7 @@ export class PhysicsSystem {
 
       activeShape.view.position.set(activeShape.view.x, nextY);
 
-      if (nextY - activeShape.view.getHalfHeight() > playAreaHeight) {
+      if (nextY - activeShape.view.getTopExtent() > playAreaHeight) {
         expiredShapeIds.push(shapeId);
       }
     }

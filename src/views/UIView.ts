@@ -1,65 +1,78 @@
-type ButtonHandler = () => void;
+import {
+  InstructionCardView,
+  type InstructionCardContent,
+} from './components/InstructionCardView';
+import { StatSummaryView } from './components/StatSummaryView';
+import { StepperControlView } from './components/StepperControlView';
 
 export class UIView {
-  private readonly shapeCountField: HTMLInputElement;
-  private readonly totalAreaField: HTMLInputElement;
-  private readonly spawnRateField: HTMLInputElement;
-  private readonly gravityField: HTMLInputElement;
-  private readonly spawnRateDecreaseButton: HTMLButtonElement;
-  private readonly spawnRateIncreaseButton: HTMLButtonElement;
-  private readonly gravityDecreaseButton: HTMLButtonElement;
-  private readonly gravityIncreaseButton: HTMLButtonElement;
+  private readonly statsView: StatSummaryView;
+  private readonly spawnRateControl: StepperControlView;
+  private readonly gravityControl: StepperControlView;
+  private readonly instructionCardView: InstructionCardView;
 
   public constructor(private readonly documentRef: Document) {
-    this.shapeCountField = this.requireElement('shape-count', HTMLInputElement);
-    this.totalAreaField = this.requireElement('total-area', HTMLInputElement);
-    this.spawnRateField = this.requireElement('spawn-rate-value', HTMLInputElement);
-    this.gravityField = this.requireElement('gravity-value', HTMLInputElement);
-    this.spawnRateDecreaseButton = this.requireElement(
-      'spawn-rate-decrease',
-      HTMLButtonElement,
+    this.statsView = new StatSummaryView(
+      this.requireElement('shape-count', HTMLInputElement),
+      this.requireElement('total-area', HTMLInputElement),
     );
-    this.spawnRateIncreaseButton = this.requireElement(
-      'spawn-rate-increase',
-      HTMLButtonElement,
+
+    this.spawnRateControl = new StepperControlView(
+      this.requireElement('spawn-rate-value', HTMLInputElement),
+      this.requireElement('spawn-rate-decrease', HTMLButtonElement),
+      this.requireElement('spawn-rate-increase', HTMLButtonElement),
     );
-    this.gravityDecreaseButton = this.requireElement(
-      'gravity-decrease',
-      HTMLButtonElement,
+
+    this.gravityControl = new StepperControlView(
+      this.requireElement('gravity-value', HTMLInputElement),
+      this.requireElement('gravity-decrease', HTMLButtonElement),
+      this.requireElement('gravity-increase', HTMLButtonElement),
     );
-    this.gravityIncreaseButton = this.requireElement(
-      'gravity-increase',
-      HTMLButtonElement,
+
+    this.instructionCardView = new InstructionCardView(
+      this.requireElement('interaction-title', HTMLParagraphElement),
+      this.requireElement('interaction-spawn', HTMLParagraphElement),
+      this.requireElement('interaction-recolor', HTMLParagraphElement),
     );
+
+    this.updateInstructionCard({
+      title: 'How To Play',
+      spawnInstruction: 'Click or tap empty space to spawn a new shape.',
+      recolorInstruction:
+        'Click or tap a shape to recolor every shape of the same type.',
+    });
   }
 
   public updateStats(shapeCount: number, totalArea: number): void {
-    this.shapeCountField.value = String(shapeCount);
-    this.totalAreaField.value = `${Math.round(totalArea).toLocaleString()} px^2`;
+    this.statsView.update(shapeCount, totalArea);
   }
 
   public updateControls(
     shapesPerSecondText: string,
     gravityText: string,
   ): void {
-    this.spawnRateField.value = shapesPerSecondText;
-    this.gravityField.value = gravityText;
+    this.spawnRateControl.setValue(shapesPerSecondText);
+    this.gravityControl.setValue(gravityText);
   }
 
-  public onDecreaseShapesPerSecond(handler: ButtonHandler): void {
-    this.spawnRateDecreaseButton.addEventListener('click', handler);
+  public onDecreaseShapesPerSecond(handler: () => void): void {
+    this.spawnRateControl.onDecrease(handler);
   }
 
-  public onIncreaseShapesPerSecond(handler: ButtonHandler): void {
-    this.spawnRateIncreaseButton.addEventListener('click', handler);
+  public onIncreaseShapesPerSecond(handler: () => void): void {
+    this.spawnRateControl.onIncrease(handler);
   }
 
-  public onDecreaseGravity(handler: ButtonHandler): void {
-    this.gravityDecreaseButton.addEventListener('click', handler);
+  public onDecreaseGravity(handler: () => void): void {
+    this.gravityControl.onDecrease(handler);
   }
 
-  public onIncreaseGravity(handler: ButtonHandler): void {
-    this.gravityIncreaseButton.addEventListener('click', handler);
+  public onIncreaseGravity(handler: () => void): void {
+    this.gravityControl.onIncrease(handler);
+  }
+
+  private updateInstructionCard(content: InstructionCardContent): void {
+    this.instructionCardView.update(content);
   }
 
   private requireElement<T extends HTMLElement>(

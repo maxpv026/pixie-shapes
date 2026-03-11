@@ -78,6 +78,7 @@ export class GameController {
 
   private update(): void {
     const deltaSeconds = this.ticker.deltaMS / 1000;
+    const gravity = this.model.getGravity();
 
     this.spawner.updateAutoSpawn(
       this.model.getShapesPerSecond(),
@@ -86,7 +87,7 @@ export class GameController {
 
     const expiredShapeIds = PhysicsSystem.applyGravityStep(
       this.activeShapes,
-      this.model.getGravity(),
+      gravity,
       deltaSeconds,
       this.canvasView.getHeight(),
     );
@@ -94,6 +95,8 @@ export class GameController {
     expiredShapeIds.forEach((shapeId) => {
       this.removeShape(shapeId);
     });
+
+    this.refreshStats();
   }
 
   private spawnInteractiveShape(position: CanvasPointerPosition): void {
@@ -138,11 +141,22 @@ export class GameController {
   }
 
   private refreshStats(): void {
-    const views = Array.from(this.activeShapes.values(), (a) => a.view);
+    const views = Array.from(
+      this.activeShapes.values(),
+      (activeShape) => activeShape.view,
+    ).filter((shape) => this.isShapeVisible(shape));
     const { count, totalArea } = computeStatsFromShapes(views);
     this.model.setMetrics(count, totalArea);
     const snapshot = this.model.getSnapshot();
     this.uiView.updateStats(snapshot.shapeCount, snapshot.totalArea);
   }
-}
 
+  private isShapeVisible(shape: BaseShape): boolean {
+    return (
+      shape.x + shape.getRightExtent() >= 0 &&
+      shape.x - shape.getLeftExtent() <= this.canvasView.getWidth() &&
+      shape.y + shape.getBottomExtent() >= 0 &&
+      shape.y - shape.getTopExtent() <= this.canvasView.getHeight()
+    );
+  }
+}
